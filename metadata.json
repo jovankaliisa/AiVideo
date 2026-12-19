@@ -1,0 +1,6 @@
+{
+  "name": "Access UG Tutorial Video Studio",
+  "description": "Turn Access UG school portal screenshots into a narrated, animated tutorial video with AI voiceover, smooth scrolling, cursor highlights, and downloadable video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
