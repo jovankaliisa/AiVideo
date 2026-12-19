@@ -1,4 +1,6 @@
-const apiOrigin = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const apiOrigin = (
+  import.meta.env.VITE_API_BASE_URL || 'https://aivideo-api-jovankaliisa.onrender.com'
+).replace(/\/+$/, '');
 
 export function apiUrl(path: string): string {
   return `${apiOrigin}${path.startsWith('/') ? path : `/${path}`}`;
