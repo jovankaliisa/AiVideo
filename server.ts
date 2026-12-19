@@ -80,7 +80,36 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 2): Promise<T> {
 }
 
 const app = express();
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
+
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (origin) {
+    if (!allowedOrigins.has(origin)) {
+      res.status(403).json({ error: 'Origin not allowed.' });
+      return;
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
 app.use(express.json({ limit: '15mb' }));
+
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true });
+});
 
 app.post('/api/tts', async (req: Request, res: Response) => {
   try {

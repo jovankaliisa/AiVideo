@@ -49,6 +49,7 @@ import {
   type SavedVideoRecord,
 } from './lib/videoStore';
 import { exportStandaloneHtmlTutorial } from './lib/htmlExporter';
+import { apiUrl, readApiJson } from './lib/api';
 import { StoryboardPanel } from './components/StoryboardPanel';
 import { VideoStage } from './components/VideoStage';
 import { InspectorPanel, type InspectorTab } from './components/InspectorPanel';
@@ -324,7 +325,7 @@ export default function App() {
       try {
         let wavBytes = await loadCachedWav(sig);
         if (!wavBytes) {
-          const resp = await fetch('/api/tts', {
+          const resp = await fetch(apiUrl('/api/tts'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -333,7 +334,7 @@ export default function App() {
               style: getToneInstruction(settings.tone),
             }),
           });
-          const data = (await resp.json()) as { audioBase64?: string; error?: string };
+          const data = await readApiJson<{ audioBase64?: string; error?: string }>(resp);
           if (!resp.ok || !data.audioBase64) {
             throw new Error(data.error || 'Voice generation failed.');
           }
@@ -926,7 +927,7 @@ export default function App() {
           base64 = btoa(binary);
         }
 
-        const resp = await fetch('/api/analyze-screenshot', {
+        const resp = await fetch(apiUrl('/api/analyze-screenshot'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -936,12 +937,12 @@ export default function App() {
             context: `${settings.projectTitle} — ${settings.schoolSubtitle}`,
           }),
         });
-        const data = (await resp.json()) as {
+        const data = await readApiJson<{
           title?: string;
           narration?: string;
           tips?: string[];
           error?: string;
-        };
+        }>(resp);
         if (!resp.ok || !data.narration) {
           throw new Error(data.error || 'Could not analyze screenshot.');
         }
@@ -1053,7 +1054,7 @@ export default function App() {
                 const match = slide.dataUrl.match(/^data:([^;]+);base64,(.+)$/);
                 if (!match) return;
                 try {
-                  const resp = await fetch('/api/analyze-screenshot', {
+                  const resp = await fetch(apiUrl('/api/analyze-screenshot'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1065,13 +1066,16 @@ export default function App() {
                       context: payload.goal || resolvedTitle || payload.subtitle,
                     }),
                   });
-                  if (!resp.ok) return;
-                  const data = (await resp.json()) as {
+                  const data = await readApiJson<{
                     tutorialTitle?: string;
                     title?: string;
                     narration?: string;
                     tips?: string[];
-                  };
+                    error?: string;
+                  }>(resp);
+                  if (!resp.ok) {
+                    throw new Error(data.error || `Server error (${resp.status})`);
+                  }
                   if (!resolvedTitle && data.tutorialTitle) {
                     resolvedTitle = data.tutorialTitle;
                   }
@@ -1245,7 +1249,7 @@ export default function App() {
               const match = slide.dataUrl.match(/^data:([^;]+);base64,(.+)$/);
               if (!match) return;
               try {
-                const resp = await fetch('/api/analyze-screenshot', {
+                const resp = await fetch(apiUrl('/api/analyze-screenshot'), {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
@@ -1257,13 +1261,13 @@ export default function App() {
                     context: userContext,
                   }),
                 });
-                const data = (await resp.json()) as {
+                const data = await readApiJson<{
                   tutorialTitle?: string;
                   title?: string;
                   narration?: string;
                   tips?: string[];
                   error?: string;
-                };
+                }>(resp);
                 if (!resp.ok) {
                   lastAnalysisError = data.error || `Server error (${resp.status})`;
                   return;
@@ -1379,7 +1383,7 @@ export default function App() {
                 const sig = getClipSignature(scene.narration, newSettings.voice, newSettings.tone);
                 let wavBytes = await loadCachedWav(sig);
                 if (!wavBytes) {
-                  const resp = await fetch('/api/tts', {
+                  const resp = await fetch(apiUrl('/api/tts'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1388,7 +1392,7 @@ export default function App() {
                       style: getToneInstruction(newSettings.tone),
                     }),
                   });
-                  const data = (await resp.json()) as { audioBase64?: string; error?: string };
+                  const data = await readApiJson<{ audioBase64?: string; error?: string }>(resp);
                   if (!resp.ok || !data.audioBase64) {
                     throw new Error(data.error || 'Voiceover generation failed.');
                   }

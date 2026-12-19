@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: aivideo-api-jovankaliisa
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://jovankaliisa.github.io
+      - key: GEMINI_API_KEY
+        sync: false
