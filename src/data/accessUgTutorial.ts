@@ -45,6 +45,9 @@ export const DEFAULT_SETTINGS: StudioSettings = {
   schoolSubtitle: 'Access UG · Kalaso Secondary School',
 };
 
+const screenshotAsset = (filename: string) =>
+  `${import.meta.env.BASE_URL}assets/aistudio/${filename}`;
+
 /** Snappy ~16-20 second narration scripts (welcoming + concise) */
 export const FAST_NARRATIONS: Record<string, string> = {
   intro: 'Welcome to Access UG! Watch how to add a student fast.',
@@ -91,7 +94,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'School Control Portal quick guide',
       'Enroll learners and link parents fast',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110650_fdf83642.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110650_fdf83642.jpg'),
     transition: 'fade',
     keyframes: [],
   },
@@ -105,7 +108,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Start on the School Dashboard',
       'Tap the top-left menu icon',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110650_fdf83642.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110650_fdf83642.jpg'),
     transition: 'fade',
     keyframes: [
       {
@@ -143,7 +146,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Find People & Directory',
       'Tap Students to open records',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110655_ec41a1e9.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110655_ec41a1e9.jpg'),
     transition: 'slide-left',
     keyframes: [
       {
@@ -173,7 +176,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Export to Excel or filter by class',
       'Scroll down to enroll a new student',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110700_e23f7850.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110700_e23f7850.jpg'),
     transition: 'slide-left',
     keyframes: [
       {
@@ -202,7 +205,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Find Add Student below Refresh',
       'Tap to open enrollment form',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110705_43ab6559.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110705_43ab6559.jpg'),
     transition: 'scroll-up',
     keyframes: [
       {
@@ -232,7 +235,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Fill name, username, and email',
       'Generate password & select class',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110710_f5204c78.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110710_f5204c78.jpg'),
     transition: 'fade',
     keyframes: [
       {
@@ -271,7 +274,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Add profile details as needed',
       'Enter required Parent Name & Username',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110717_b50ec611.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110717_b50ec611.jpg'),
     transition: 'scroll-up',
     keyframes: [
       {
@@ -309,7 +312,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Add phone & confirm SchoolPay',
       'Generate Code, then Save Student',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110721_6df6d987.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110721_6df6d987.jpg'),
     transition: 'scroll-up',
     keyframes: [
       {
@@ -349,7 +352,7 @@ export const INITIAL_SCENES: TutorialScene[] = [
       'Student & parent logins created',
       'Unique payment code assigned',
     ],
-    imageUrl: '/assets/aistudio/Screenshot_20261219-110650_fdf83642.jpg',
+    imageUrl: screenshotAsset('Screenshot_20261219-110650_fdf83642.jpg'),
     transition: 'fade',
     keyframes: [],
   },
