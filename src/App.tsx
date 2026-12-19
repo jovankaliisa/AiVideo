@@ -1515,8 +1515,8 @@ export default function App() {
 
   return (
     <div className="h-screen flex flex-col bg-[#0B1120] text-slate-100 overflow-hidden">
-      {/* Top Bar Contract: 3 zones — Wordmark | Concise Nav Links | 1 Primary CTA */}
-      <header className="h-14 px-5 flex items-center justify-between gap-6 border-b border-slate-800/80 bg-[#0F172A] shrink-0">
+      {/* Top Bar Contract: 3 zones — Wordmark | Concise Nav Links (desktop) | 1 Primary CTA */}
+      <header className="h-14 px-4 sm:px-5 flex items-center justify-between gap-4 sm:gap-6 border-b border-slate-800/80 bg-[#0F172A] shrink-0">
         <button
           type="button"
           onClick={() => navigateTo('create')}
@@ -1525,7 +1525,7 @@ export default function App() {
           Access UG Studio
         </button>
 
-        <nav className="flex items-center gap-5 md:gap-6 text-sm font-medium overflow-x-auto min-w-0 py-1">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium min-w-0 py-1">
           <button
             type="button"
             onClick={() => navigateTo('create')}
@@ -1568,7 +1568,7 @@ export default function App() {
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            GitHub Files
+            Download HTMLs
           </button>
         </nav>
 
@@ -1586,6 +1586,54 @@ export default function App() {
           {isExporting ? 'Exporting...' : isGeneratingVoices ? 'Voicing...' : isAutoBuilding ? 'Making...' : 'Export'}
         </button>
       </header>
+
+      {/* Mobile Nav Row — all 4 tabs always visible with zero hidden overflow */}
+      <nav className="md:hidden grid grid-cols-4 border-b border-slate-800/80 bg-[#0F172A] text-xs font-medium shrink-0">
+        <button
+          type="button"
+          onClick={() => navigateTo('create')}
+          className={`py-2.5 text-center transition-colors cursor-pointer ${
+            activePage === 'create'
+              ? 'text-white border-b-2 border-blue-500'
+              : 'text-slate-400'
+          }`}
+        >
+          Create
+        </button>
+        <button
+          type="button"
+          onClick={() => navigateTo('library')}
+          className={`py-2.5 text-center transition-colors cursor-pointer ${
+            activePage === 'library'
+              ? 'text-white border-b-2 border-blue-500'
+              : 'text-slate-400'
+          }`}
+        >
+          Library{savedVideos.length > 0 ? ` (${savedVideos.length})` : ''}
+        </button>
+        <button
+          type="button"
+          onClick={() => navigateTo('editor')}
+          className={`py-2.5 text-center transition-colors cursor-pointer ${
+            activePage === 'editor'
+              ? 'text-white border-b-2 border-blue-500'
+              : 'text-slate-400'
+          }`}
+        >
+          Editor
+        </button>
+        <button
+          type="button"
+          onClick={() => navigateTo('github')}
+          className={`py-2.5 text-center transition-colors cursor-pointer ${
+            activePage === 'github'
+              ? 'text-white border-b-2 border-blue-500'
+              : 'text-blue-300'
+          }`}
+        >
+          HTMLs
+        </button>
+      </nav>
 
       {/* Main Page View */}
       {activePage === 'create' && (
